@@ -73,10 +73,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Pilih sumber foto:',
-              style: TextStyle(fontSize: 14),
-            ),
+            const Text('Pilih sumber foto:', style: TextStyle(fontSize: 14)),
             const SizedBox(height: 16),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -137,12 +134,12 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
       if (image != null) {
         final bytes = await image.readAsBytes();
         final photoData = base64.encode(bytes);
-        
+
         setState(() {
           _item.photos.add(photoData);
         });
         _bucketService.updateItem(_item);
-        
+
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -594,7 +591,7 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
                   final photoData = _item.photos[index];
                   bool isRealImage = true;
                   String photoText = '';
-                  
+
                   // Check if it's text data or real image
                   try {
                     photoText = utf8.decode(base64.decode(photoData));
@@ -659,13 +656,9 @@ class _ItemDetailScreenState extends State<ItemDetailScreen> {
                                   begin: Alignment.topLeft,
                                   end: Alignment.bottomRight,
                                   colors: [
-                                    Theme.of(context)
-                                        .colorScheme
-                                        .primary
+                                    Theme.of(context).colorScheme.primary
                                         .withValues(alpha: 0.7),
-                                    Theme.of(context)
-                                        .colorScheme
-                                        .secondary
+                                    Theme.of(context).colorScheme.secondary
                                         .withValues(alpha: 0.7),
                                   ],
                                 ),
